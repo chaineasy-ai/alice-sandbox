@@ -1,0 +1,22 @@
+id: trial-task-driven
+namespace: trial
+description: "任务驱动本地验证：事件触发 -> HTTP 采集 -> 门槛断言 -> 人工审批 -> 记录"
+tasks:
+  - id: fetch_gitea_version
+    type: io.kestra.plugin.core.http.Request
+    uri: http://192.168.1.7:3001/api/v1/version
+    method: GET
+  - id: threshold_gate
+    type: io.kestra.plugin.core.execution.Assert
+    conditions:
+      - "{{ outputs.fetch_gitea_version.code == 200 }}"
+  - id: human_approval
+    type: io.kestra.plugin.core.flow.Pause
+    description: "人工裁决：放行下游？"
+  - id: log_result
+    type: io.kestra.plugin.core.log.Log
+    message: "gate passed | gitea={{ outputs.fetch_gitea_version.body }} | resume={{ outputs.human_approval.onResume }}"
+triggers:
+  - id: on_dispatch
+    type: io.kestra.plugin.core.trigger.Webhook
+    key: trial-dispatch
