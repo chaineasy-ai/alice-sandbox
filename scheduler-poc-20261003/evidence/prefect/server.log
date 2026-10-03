@@ -1,0 +1,698 @@
+
+ ___ ___ ___ ___ ___ ___ _____
+| _ \ _ \ __| __| __/ __|_   _|
+|  _/   / _|| _|| _| (__  | |
+|_| |_|_\___|_| |___\___| |_|
+
+Configure Prefect to communicate with the server with:
+
+    prefect config set PREFECT_API_URL=http://127.0.0.1:4200/api
+
+View the API reference documentation at http://127.0.0.1:4200/docs
+
+Check out the dashboard at http://127.0.0.1:4200
+
+
+
+18:05:59.225 | ERROR   | docket.dependencies - ↩ [    88ms] schedule_recent_deployments(){schedule_recent_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 348, in schedule_recent_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:06:29.144 | ERROR   | docket.dependencies - ↩ [    57ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:07:29.345 | ERROR   | docket.dependencies - ↩ [    60ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:08:29.521 | ERROR   | docket.dependencies - ↩ [    58ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:09:29.671 | ERROR   | docket.dependencies - ↩ [    58ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:10:29.849 | ERROR   | docket.dependencies - ↩ [    59ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:11:30.001 | ERROR   | docket.dependencies - ↩ [    58ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:12:30.145 | ERROR   | docket.dependencies - ↩ [    58ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:13:30.296 | ERROR   | docket.dependencies - ↩ [    58ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:14:30.430 | ERROR   | docket.dependencies - ↩ [    58ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:15:30.562 | ERROR   | docket.dependencies - ↩ [    59ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:16:30.683 | ERROR   | docket.dependencies - ↩ [    59ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:17:30.824 | ERROR   | docket.dependencies - ↩ [    60ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:18:30.951 | ERROR   | docket.dependencies - ↩ [    58ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:19:31.091 | ERROR   | docket.dependencies - ↩ [    59ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:20:31.221 | ERROR   | docket.dependencies - ↩ [    58ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:21:31.358 | ERROR   | docket.dependencies - ↩ [    61ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:22:31.474 | ERROR   | docket.dependencies - ↩ [    43ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:23:31.625 | ERROR   | docket.dependencies - ↩ [    61ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:24:31.870 | ERROR   | docket.dependencies - ↩ [    68ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:25:32.009 | ERROR   | docket.dependencies - ↩ [    78ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function
+18:26:32.137 | ERROR   | docket.dependencies - ↩ [    58ms] schedule_deployments(){schedule_deployments}
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/docket/worker.py", line 1171, in _execute
+    result = await execution.function(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/services/scheduler.py", line 273, in schedule_deployments
+    inserted_runs = await models.deployments._insert_scheduled_flow_runs(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/server/models/deployments.py", line 1009, in _insert_scheduled_flow_runs
+    await session.execute(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/session.py", line 651, in execute
+    result = await greenlet_spawn(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/util/concurrency.py", line 212, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2473, in execute
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1327, in orm_execute_statement
+    result = _bulk_insert(
+             ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 154, in _bulk_insert
+    _expand_other_attrs(mapper, mappings)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/orm/bulk_persistence.py", line 400, in _expand_other_attrs
+    bulk_dml_setters[key](mapping)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/sqlalchemy/ext/hybrid.py", line 1851, in prop
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: Can't evaluate bulk DML statement; please supply a bulk_dml decorated function

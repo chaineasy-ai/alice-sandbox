@@ -1,0 +1,59 @@
+=================== HAPPY DAG ===================
+BackupWorkflow result: {'file': '/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/data/daily/20261003/cland_message_20261003.sql.gz', 'notify_code': 200, 'removed': [], 'sha256': '2ceab51b1cbca992cbba871b1c357e85e3563ef7d88d0c93b4f8c1035b0664fa'}
+=================== RETRY DEMO ===================
+Completing activity as failed ({'activity_id': '1', 'activity_type': 'transient', 'attempt': 1, 'namespace': 'default', 'task_queue': 'pg-backup', 'workflow_id': 'retry-demo-96319654', 'workflow_run_id': '01a10143-fda1-79a3-a7aa-a17cc9d8a2a5', 'workflow_type': 'RetryDemoWorkflow'})
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py", line 351, in _handle_start_activity_task
+    result = await self._execute_activity(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py", line 681, in _execute_activity
+    return await impl.execute_activity(input)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py", line 889, in execute_activity
+    return await input.fn(*input.args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/workflows.py", line 46, in transient
+    return _sim().transient(fail_times=2)["attempt"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dag/backup_sim.py", line 122, in transient
+    raise RuntimeError(f"transient failure attempt {n}")
+RuntimeError: transient failure attempt 1
+Completing activity as failed ({'activity_id': '1', 'activity_type': 'transient', 'attempt': 2, 'namespace': 'default', 'task_queue': 'pg-backup', 'workflow_id': 'retry-demo-96319654', 'workflow_run_id': '01a10143-fda1-79a3-a7aa-a17cc9d8a2a5', 'workflow_type': 'RetryDemoWorkflow'})
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py", line 351, in _handle_start_activity_task
+    result = await self._execute_activity(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py", line 681, in _execute_activity
+    return await impl.execute_activity(input)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py", line 889, in execute_activity
+    return await input.fn(*input.args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/workflows.py", line 46, in transient
+    return _sim().transient(fail_times=2)["attempt"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dag/backup_sim.py", line 122, in transient
+    raise RuntimeError(f"transient failure attempt {n}")
+RuntimeError: transient failure attempt 2
+RetryDemoWorkflow succeeded on attempt: 3
+=================== FAIL DEMO ===================
+Completing activity as failed ({'activity_id': '1', 'activity_type': 'hard_fail', 'attempt': 1, 'namespace': 'default', 'task_queue': 'pg-backup', 'workflow_id': 'fail-demo-96319654', 'workflow_run_id': '01a10144-0d0a-7a8d-b30b-eb7b5a136e8b', 'workflow_type': 'FailDemoWorkflow'})
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py", line 351, in _handle_start_activity_task
+    result = await self._execute_activity(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py", line 681, in _execute_activity
+    return await impl.execute_activity(input)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/.venv/lib/python3.12/site-packages/temporalio/worker/_activity.py", line 889, in execute_activity
+    return await input.fn(*input.args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/workflows.py", line 51, in hard_fail
+    _sim().hard_fail()
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dag/backup_sim.py", line 129, in hard_fail
+    raise RuntimeError("permanent failure (intentional)")
+RuntimeError: permanent failure (intentional)
+FailDemoWorkflow FAILED as expected: WorkflowFailureError Workflow execution failed
+=================== CRON SCHEDULE ===================
+schedule created: pg-backup-cron cron= []
+schedule triggered (manual backfill-style run)

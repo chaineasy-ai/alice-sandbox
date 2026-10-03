@@ -1,0 +1,5 @@
+/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dagster/.venv/lib/python3.12/site-packages/click/core.py:910: SupersessionWarning: Function `dev_command` is superseded and its usage is discouraged. Use 'dg dev' instead.
+  return callback(*args, **kwargs)
+[32m2026-10-03 18:09:35 +0800[0m - dagster - [34mINFO[0m - Launching Dagster services...
+[32m2026-10-03 18:09:40 +0800[0m - dagster.daemon - [34mINFO[0m - Instance is configured with the following daemons: ['AssetDaemon', 'BackfillDaemon', 'FreshnessDaemon', 'QueuedRunCoordinatorDaemon', 'SchedulerDaemon', 'SensorDaemon']
+[32m2026-10-03 18:09:40 +0800[0m - dagster-webserver - [34mINFO[0m - Serving dagster-webserver on http://127.0.0.1:3100 in process 885762

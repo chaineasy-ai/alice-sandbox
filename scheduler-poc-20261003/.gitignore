@@ -1,0 +1,25 @@
+# runtime / env — not committed
+.venv/
+*/.venv/
+data/
+__pycache__/
+**/__pycache__/
+
+# per-tool state
+prefect/.prefect/
+dagster/.dagster/
+airflow/airflow_home/*.db
+airflow/airflow_home/logs/
+**/simple_auth_manager_passwords.json.generated
+
+# large binaries / archives
+temporal/bin/
+temporal/temporal.tar.gz
+temporal/temporal.db
+*.db
+
+# pid / config with secrets
+*.pid
+airflow/airflow_home/airflow.cfg
+airflow/airflow_home/*.db-shm
+airflow/airflow_home/*.db-wal

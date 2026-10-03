@@ -1,0 +1,61 @@
+/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dagster/.venv/lib/python3.12/site-packages/click/core.py:910: SupersessionWarning: Function `job_execute_command` is superseded and its usage is discouraged. Use 'dg launch --job <job_name>' instead.
+  return callback(*args, **kwargs)
+2026-10-03 18:11:14 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892771 - RUN_START - Started execution of run for "backup_job".
+2026-10-03 18:11:14 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892771 - ENGINE_EVENT - Executing steps using multiprocess executor: parent process (pid: 892771)
+2026-10-03 18:11:14 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892771 - raw_dump - STEP_WORKER_STARTING - Launching subprocess for "raw_dump".
+2026-10-03 18:11:16 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892939 - raw_dump - STEP_WORKER_STARTED - Executing step "raw_dump" in subprocess.
+2026-10-03 18:11:16 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892939 - raw_dump - RESOURCE_INIT_STARTED - Starting initialization of resources [io_manager].
+2026-10-03 18:11:16 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892939 - raw_dump - RESOURCE_INIT_SUCCESS - Finished initialization of resources [io_manager].
+2026-10-03 18:11:16 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892939 - LOGS_CAPTURED - Capturing logs for process (pid: 892939).
+2026-10-03 18:11:16 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892939 - raw_dump - STEP_START - Started execution of step "raw_dump".
+2026-10-03 18:11:16 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892939 - raw_dump - STEP_OUTPUT - Yielded output "result" of type "String". (Type check passed).
+2026-10-03 18:11:16 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - raw_dump - Writing file at: /home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dagster/.dagster/storage/raw_dump using PickledObjectFilesystemIOManager...
+2026-10-03 18:11:17 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892939 - raw_dump - ASSET_MATERIALIZATION - Materialized value raw_dump.
+2026-10-03 18:11:17 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892939 - raw_dump - HANDLED_OUTPUT - Handled output "result" using IO manager "io_manager"
+2026-10-03 18:11:17 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892939 - raw_dump - STEP_SUCCESS - Finished execution of step "raw_dump" in 351ms.
+2026-10-03 18:11:17 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892771 - verified - STEP_WORKER_STARTING - Launching subprocess for "verified".
+2026-10-03 18:11:19 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893102 - verified - STEP_WORKER_STARTED - Executing step "verified" in subprocess.
+2026-10-03 18:11:19 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893102 - verified - RESOURCE_INIT_STARTED - Starting initialization of resources [io_manager].
+2026-10-03 18:11:19 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893102 - verified - RESOURCE_INIT_SUCCESS - Finished initialization of resources [io_manager].
+2026-10-03 18:11:19 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893102 - LOGS_CAPTURED - Capturing logs for process (pid: 893102).
+2026-10-03 18:11:19 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893102 - verified - STEP_START - Started execution of step "verified".
+2026-10-03 18:11:19 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - verified - Loading file from: /home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dagster/.dagster/storage/raw_dump using PickledObjectFilesystemIOManager...
+2026-10-03 18:11:19 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893102 - verified - LOADED_INPUT - Loaded input "raw_dump" using input manager "io_manager", from output "result" of step "raw_dump"
+2026-10-03 18:11:20 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893102 - verified - STEP_INPUT - Got input "raw_dump" of type "String". (Type check passed).
+2026-10-03 18:11:20 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893102 - verified - STEP_OUTPUT - Yielded output "result" of type "String". (Type check passed).
+2026-10-03 18:11:20 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - verified - Writing file at: /home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dagster/.dagster/storage/verified using PickledObjectFilesystemIOManager...
+2026-10-03 18:11:20 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893102 - verified - ASSET_MATERIALIZATION - Materialized value verified.
+2026-10-03 18:11:20 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893102 - verified - HANDLED_OUTPUT - Handled output "result" using IO manager "io_manager"
+2026-10-03 18:11:20 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893102 - verified - STEP_SUCCESS - Finished execution of step "verified" in 448ms.
+2026-10-03 18:11:20 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892771 - notify - STEP_WORKER_STARTING - Launching subprocess for "notify".
+2026-10-03 18:11:20 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892771 - retention - STEP_WORKER_STARTING - Launching subprocess for "retention".
+2026-10-03 18:11:22 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893245 - notify - STEP_WORKER_STARTED - Executing step "notify" in subprocess.
+2026-10-03 18:11:22 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893245 - notify - RESOURCE_INIT_STARTED - Starting initialization of resources [io_manager].
+2026-10-03 18:11:22 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893245 - notify - RESOURCE_INIT_SUCCESS - Finished initialization of resources [io_manager].
+2026-10-03 18:11:22 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893245 - LOGS_CAPTURED - Capturing logs for process (pid: 893245).
+2026-10-03 18:11:22 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893245 - notify - STEP_START - Started execution of step "notify".
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - notify - Loading file from: /home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dagster/.dagster/storage/verified using PickledObjectFilesystemIOManager...
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893246 - retention - STEP_WORKER_STARTED - Executing step "retention" in subprocess.
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893245 - notify - LOADED_INPUT - Loaded input "verified" using input manager "io_manager", from output "result" of step "verified"
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893246 - retention - RESOURCE_INIT_STARTED - Starting initialization of resources [io_manager].
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893245 - notify - STEP_INPUT - Got input "verified" of type "String". (Type check passed).
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893246 - retention - RESOURCE_INIT_SUCCESS - Finished initialization of resources [io_manager].
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893246 - LOGS_CAPTURED - Capturing logs for process (pid: 893246).
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893246 - retention - STEP_START - Started execution of step "retention".
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893245 - notify - STEP_OUTPUT - Yielded output "result" of type "Int". (Type check passed).
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - notify - Writing file at: /home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dagster/.dagster/storage/notify using PickledObjectFilesystemIOManager...
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - retention - Loading file from: /home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dagster/.dagster/storage/verified using PickledObjectFilesystemIOManager...
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893246 - retention - LOADED_INPUT - Loaded input "verified" using input manager "io_manager", from output "result" of step "verified"
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893246 - retention - STEP_INPUT - Got input "verified" of type "String". (Type check passed).
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893246 - retention - STEP_OUTPUT - Yielded output "result" of type "[Any]". (Type check passed).
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - retention - Writing file at: /home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/dagster/.dagster/storage/retention using PickledObjectFilesystemIOManager...
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893245 - notify - ASSET_MATERIALIZATION - Materialized value notify.
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893245 - notify - HANDLED_OUTPUT - Handled output "result" using IO manager "io_manager"
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893246 - retention - ASSET_MATERIALIZATION - Materialized value retention.
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893245 - notify - STEP_SUCCESS - Finished execution of step "notify" in 709ms.
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893246 - retention - HANDLED_OUTPUT - Handled output "result" using IO manager "io_manager"
+2026-10-03 18:11:23 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 893246 - retention - STEP_SUCCESS - Finished execution of step "retention" in 502ms.
+2026-10-03 18:11:24 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892771 - ENGINE_EVENT - Multiprocess executor: parent process exiting after 9.88s (pid: 892771)
+2026-10-03 18:11:24 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892771 - RUN_SUCCESS - Finished execution of run for "backup_job".
+2026-10-03 18:11:24 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892771 - RESOURCE_INIT_STARTED - Starting initialization of resources [io_manager].
+2026-10-03 18:11:24 +0800 - dagster - DEBUG - backup_job - 0ae39428-4635-49c8-899b-5fde9bf31af0 - 892771 - RESOURCE_INIT_SUCCESS - Finished initialization of resources [io_manager].

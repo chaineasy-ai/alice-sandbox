@@ -1,0 +1,7 @@
+Temporal CLI 1.9.1 (Server 1.32.0, UI 2.54.1)
+
+Temporal Server:      localhost:7233
+Temporal Persistence: /home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/temporal/temporal.db
+Temporal HTTP:        localhost:7243
+Temporal UI:          http://localhost:8233
+Temporal Metrics:     http://localhost:43911/metrics

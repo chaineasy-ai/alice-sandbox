@@ -1,0 +1,79 @@
+Your flow 'pg-backup' is being served and polling for scheduled runs!
+
+To trigger a run for this flow, use the following command:
+
+        $ prefect deployment run 'pg-backup/pg-backup-cron'
+
+You can also run your flow via the Prefect UI: http://127.0.0.1:4200/deployments/deployment/5336d1ad-0cb2-46e5-b889-438f692e0f4c
+
+18:06:36.218 | INFO    | Flow run 'meaty-ermine' - Beginning flow run 'meaty-ermine' for flow 'pg-backup'
+18:06:36.233 | INFO    | Flow run 'meaty-ermine' - View at http://127.0.0.1:4200/runs/flow-run/47895690-5ac2-4e7f-a847-23ccfd915d0c
+18:06:36.285 | INFO    | Task run 'dump_task-313' - Finished in state Completed()
+18:06:36.293 | INFO    | Task run 'verify_task-8b8' - Finished in state Completed()
+18:06:36.302 | INFO    | Task run 'retention_task-ca2' - Finished in state Completed()
+18:06:36.366 | INFO    | Task run 'notify_task-1a2' - Finished in state Completed()
+18:06:37.357 | INFO    | Flow run 'meaty-ermine' - Finished in state Completed()
+18:26:57.124 | WARNING | prefect.FlowRunCancellingObserver - The FlowRunCancellingObserver websocket failed with an exception. Switching to polling mode.
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/_internal/observers.py", line 250, in _consume_events
+    async for event in self._events_subscriber:
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/events/clients.py", line 884, in __anext__
+    await self._reconnect()
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/events/clients.py", line 804, in _reconnect
+    self._websocket = await self._connect.__aenter__()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/websockets/asyncio/client.py", line 601, in __aenter__
+    return await self
+           ^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/websockets/asyncio/client.py", line 555, in __await_impl__
+    self.connection = await self.create_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/websockets/asyncio/client.py", line 470, in create_connection
+    _, connection = await loop.create_connection(factory, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1122, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1104, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 1007, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 4200)
+18:27:21.465 | ERROR   | prefect.FlowRunCancellingObserver - Cancellation polling task failed. Execution will continue, but flow run cancellation will fail.
+Traceback (most recent call last):
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/utilities/services.py", line 138, in critical_service_loop
+    raise RuntimeError("Service exceeded error threshold.")
+RuntimeError: Service exceeded error threshold.
+18:27:21.467 | ERROR   | asyncio - Exception in callback FlowRunCancellingObserver._handle_polling_task_done(<Task finishe... threshold.')>)
+handle: <Handle FlowRunCancellingObserver._handle_polling_task_done(<Task finishe... threshold.')>)>
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/asyncio/events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/_internal/observers.py", line 292, in _handle_polling_task_done
+    self.on_failure(self._in_flight_flow_run_ids.copy())
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/prefect/runner/runner.py", line 1668, in <lambda>
+    on_failure=lambda _: self._runs_task_group.start_soon(
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/anyio/abc/_tasks.py", line 158, in start_soon
+    return self.create_task(call_for_coroutine(func, args), name=final_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 985, in create_task
+    return self._spawn(coro, name=final_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 930, in _spawn
+    handle = TaskHandle(coro, name, cancel_scope=spawn_scope)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/anyio/_core/_tasks.py", line 311, in __init__
+    self._cancel_scope = cancel_scope if cancel_scope is not None else CancelScope()
+                                                                       ^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/anyio/_core/_tasks.py", line 58, in __new__
+    return get_async_backend().create_cancel_scope(shield=shield, deadline=deadline)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/alice/work/agentic/alice-sandbox/scheduler-poc-20261003/prefect/.venv/lib/python3.12/site-packages/anyio/_core/_eventloop.py", line 195, in get_async_backend
+    raise NoEventLoopError(
+anyio._core._exceptions.NoEventLoopError: Not currently running on any asynchronous event loop. Available async backends: asyncio, trio
