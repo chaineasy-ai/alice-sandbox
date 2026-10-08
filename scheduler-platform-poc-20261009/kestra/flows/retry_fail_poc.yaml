@@ -1,0 +1,22 @@
+id: retry_fail_poc
+namespace: poc
+tasks:
+  - id: seq
+    type: io.kestra.plugin.core.flow.Sequential
+    tasks:
+      - id: transient
+        type: io.kestra.plugin.scripts.shell.Commands
+        taskRunner:
+          type: io.kestra.plugin.core.runner.Process
+        commands:
+          - 'n=$(cat /tmp/k_transient 2>/dev/null || echo 0); n=$((n+1)); echo $n > /tmp/k_transient; echo "attempt $n"; [ "$n" -ge 3 ]'
+        retry:
+          type: constant
+          interval: PT5S
+          maxAttempts: 3
+      - id: hard_fail
+        type: io.kestra.plugin.scripts.shell.Commands
+        taskRunner:
+          type: io.kestra.plugin.core.runner.Process
+        commands:
+          - 'echo "always fail"; exit 1'
