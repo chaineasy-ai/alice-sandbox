@@ -1,0 +1,16 @@
+id: alert_fail_poc
+namespace: poc
+tasks:
+  - id: work
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.core.runner.Process
+    commands:
+      - 'echo work; exit 1'
+errors:
+  - id: alert
+    type: io.kestra.plugin.core.http.Request
+    uri: http://host.docker.internal:8099/alert
+    method: POST
+    contentType: application/json
+    body: '{"flow":"alert_fail_poc","status":"FAILED"}'

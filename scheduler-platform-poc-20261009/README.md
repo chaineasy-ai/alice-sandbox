@@ -7,7 +7,7 @@
 | 候选 | 形态 | 部署步数 | 资源占用（docker stats） | UI | DAG | 重试 | 失败 | 定时 |
 |---|---|---|---|---|---|---|---|---|
 | **DolphinScheduler 3.2.2** | 单容器 standalone | 1（docker run） | 空闲/在跑 **3.45 GiB** | ✅ 12345 | ✅ SUCCESS | ✅ attempt3 | ✅ FAILURE | ✅ 内置 cron |
-| **Kestra (latest 2.x)** | 单容器 `server local` | 1（docker run） | 空闲 1.2 / 在跑 **2.06 GiB** | ✅ 8080 | ✅ SUCCESS | ✅ 3 attempts | ✅ FAILED | ✅ Schedule cron |
+| **Kestra (latest 2.x)** | **docker compose** 单容器 `server local` | 1（compose up） | 空闲 1.2 / 在跑 **2.06 GiB**（PSS ≈1.45 GiB） | ✅ 8080 | ✅ SUCCESS | ✅ 3 attempts | ✅ FAILED | ✅ Schedule cron |
 
 > 资源为 `docker stats` 口径（容器总占用）。两套同时在跑 ≈5.5 GiB；**生产建议只起一套**。
 > 另 4 候选（Prefect/Dagster/Temporal/Airflow）见上一轮 `scheduler-poc-20261003/` 的 pip 真跑。
@@ -16,7 +16,9 @@
 
 - `dolphinscheduler/ds_poc.py` — DS API 建 DAG/上线/触发/轮询（含踩坑说明）
 - `dolphinscheduler/ds_neg_control.py` — DS 依赖负控（prep 失败 → downstream 不跑）
-- `kestra/kestra_run.sh` + `kestra/flows/*.yaml` — Kestra 建 flow/执行
+- `kestra/docker-compose.yml` — Kestra 单容器 compose（内嵌 H2）
+- `kestra/kestra_run.sh` + `kestra/flows/*.yaml` — Kestra 建 flow/执行（含告警红/绿：`alert_fail_poc`/`alert_ok_poc`）
+- `kestra/alert_sink.py` — 本机告警接收器（:8099，验「失败→告警红；成功→绿」）
 - `evidence/` — UI 截图（DS/Kestra）
 - `logs/` — 容器原始日志
 
@@ -29,8 +31,13 @@ sleep 60 && curl -s http://127.0.0.1:12345/dolphinscheduler/actuator/health   # 
 python3 dolphinscheduler/ds_poc.py
 python3 dolphinscheduler/ds_neg_control.py
 
-# Kestra
-bash kestra/kestra_run.sh
+# Kestra（compose，推荐）
+sg docker -c "docker compose -f kestra/docker-compose.yml up -d"
+# 等价 docker run：bash kestra/kestra_run.sh
+
+# 告警红/绿验证：起 sink → 跑 alert_fail_poc（红）/ alert_ok_poc（绿）
+python3 kestra/alert_sink.py &   # :8099
+# 见 kestra/flows/alert_{fail,ok}_poc.yaml，执行后查 /tmp/alert_sink.log
 ```
 
 > 本机当前 shell 不在 docker 组内（需重登），用 `sg docker -c "..."` 临时取得权限。
@@ -49,13 +56,19 @@ bash kestra/kestra_run.sh
 | 项 | 值 |
 |---|---|
 | DS 容器 | `ds-standalone` = `c56324418749…`；镜像 `apache/dolphinscheduler-standalone-server:3.2.2` @ `sha256:e6c558bf48bb…` |
-| Kestra 容器 | `kestra-poc` = `242442688a96…`；镜像 `kestra/kestra:latest` @ `sha256:bcb1bc92…` |
+| Kestra 容器 | `kestra-poc`（compose service）；镜像 `kestra/kestra:latest` @ `sha256:bcb1bc92…` |
 | DS execution | `pg_backup_poc-1-20261009041202876`(SUCCESS) · `retry_fail_poc-1-20261009041200796`(FAILURE) · `neg_ctrl_poc-1-20261009042546037`(FAILURE) |
-| Kestra execution | `1kPL2Y0uA7TXBoG1U4fzSv`(SUCCESS) · `7W0ORmLOWsbWph1aOuE1Qo`(FAILED) |
+| Kestra execution | `1kPL2Y0uA7TXBoG1U4fzSv`(SUCCESS) · `7W0ORmLOWsbWph1aOuE1Qo`(FAILED) · `yHglZrcDuhqDxt8pfRaBJ`(FAILED) · `2gnConYEK2zTxiugzzip6O`(SUCCESS) |
 
 ## 依赖负控（DAG 顺序）
 
 `neg_ctrl_poc`：`prep` 恒失败 → `downstream` 依赖 `prep`。实测 PI=FAILURE，仅 `prep` 出现且=FAILURE，**`downstream` 未被执行** → 依赖被正确执行。
+
+## 告警能红能绿（Kestra）
+
+`errors` 块 + `io.kestra.plugin.core.http.Request` 调本机 sink（`:8099`）：
+- `alert_fail_poc`（work 失败）→ sink **收到** POST（**红**）；
+- `alert_ok_poc`（work 成功）→ sink **未收到**（**绿**）。
 
 ## 资源回收（复核后清理）
 
